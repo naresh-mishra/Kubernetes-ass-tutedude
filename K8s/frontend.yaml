@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: fenrir-frontend
+
+spec:
+  selector:
+    matchLabels:
+      app: fenrir-frontend
+
+  template:
+    metadata:
+      labels:
+        app: fenrir-frontend
+
+    spec:
+      containers:
+        - name: fenrir-frontend
+          image: nareshmishra8535/kubernetes-frontend:tagname
+
+          ports:
+            - containerPort: 9000
+          env:
+            - name: BACKEND_URL
+              value: http://fenrir-backend
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: fenrir-frontend
+
+spec:
+  selector:
+    app: fenrir-frontend
+
+  ports:
+    - port: 80
+      targetPort: 9000
